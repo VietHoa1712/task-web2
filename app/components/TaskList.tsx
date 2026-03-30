@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Task } from "../types";
 import { toggleTask, deleteTask } from "../lib/api";
 
@@ -12,6 +12,10 @@ export default function TaskList({
   onChanged: () => void;
 }) {
   const [tasks, setTasks] = useState<Task[]>(initialTasks);
+
+  useEffect(() => {
+    setTasks(initialTasks);
+  }, [initialTasks]);
 
   async function handleToggle(task: Task) {
     const updated = await toggleTask(task.id, !task.completed);
